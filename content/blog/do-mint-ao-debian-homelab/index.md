@@ -1,7 +1,7 @@
 ---
 title: "Do Linux Mint a um servidor Debian sem interface gráfica"
 date: 2026-12-01
-draft: true
+draft: false
 description: "Como transformei um notebook de 4 GB em servidor Debian mínimo, os problemas de SSH, rede, firewall e Docker que apareceram no caminho, e o que encontrei quando voltei a ele semanas depois."
 # Tags: de 1 a 3, só estas: aws, docker, linux, homelab, dotnet, seguranca, portfolio
 tags: ["linux", "homelab", "seguranca"]
