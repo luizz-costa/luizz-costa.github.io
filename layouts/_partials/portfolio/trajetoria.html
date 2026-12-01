@@ -9,7 +9,11 @@
       </p>
       <h3 class="commit-titulo">{{ .titulo }}</h3>
       <p class="commit-local">{{ .local }}</p>
-      <p class="commit-descricao">{{ .descricao }}</p>
+      {{/* A descrição pode ter vários parágrafos, separados por uma linha em branco no YAML. */}}
+      <div class="commit-descricao">
+        {{ range split (trim .descricao "\n ") "\n\n" }}<p>{{ . }}</p>{{ end }}
+        {{ with .tecnologias }}<p class="commit-tecnologias"><span>Principais tecnologias:</span> {{ delimit . ", " }}</p>{{ end }}
+      </div>
     </li>
   {{ end }}
 </ol>

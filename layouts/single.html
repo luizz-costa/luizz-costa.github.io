@@ -1,5 +1,6 @@
 {{/* Cópia do single.html do tema Nightfall (página de um post). Mudança: no lugar da caixa de metadados do tema,
-     uma linha só com data, tempo de leitura e tags, logo abaixo do título (estilo em blog.css). */}}
+     uma linha só com data, tempo de leitura e tags, logo abaixo do título (estilo em blog.css).
+     Respeita showMetadata e showReadingTime, como o tema: as páginas de projeto desligam os dois (content/projetos/_index.md). */}}
 {{ define "title"}}
 {{ .Title }} | {{ .Site.Params.author.name }}
 {{ end }}
@@ -8,16 +9,25 @@
 <div class="postWrapper">
     <h1>{{ .Title }}</h1>
 
+    {{ $showMetadata := true }}
+    {{ if eq .Site.Params.showMetadata false }}{{ $showMetadata = false }}{{ end }}
+    {{ if eq .Params.showMetadata false }}{{ $showMetadata = false }}{{ end }}
+    {{ $showReadingTime := true }}
+    {{ if eq .Site.Params.showReadingTime false }}{{ $showReadingTime = false }}{{ end }}
+    {{ if eq .Params.showReadingTime false }}{{ $showReadingTime = false }}{{ end }}
+
+    {{ if $showMetadata }}
     <div class="postMeta">
         {{ $layout := .Site.Params.displayDateFormat | default "2006-01-02" }}
         <time datetime="{{ .Date | time.Format "2006-01-02" }}">{{ .Date | time.Format $layout }}</time>
-        <span>{{ i18n "reading_time_desc" .ReadingTime }} de leitura</span>
+        {{ if $showReadingTime }}<span>{{ i18n "reading_time_desc" .ReadingTime }} de leitura</span>{{ end }}
         {{ with .GetTerms "tags" }}
         <span class="postTags">
             {{- range . }}<a href="{{ .RelPermalink }}">#{{ .LinkTitle | lower }}</a> {{ end -}}
         </span>
         {{ end }}
     </div>
+    {{ end }}
 
     {{ with .Description }}
     <p class="postResumo">{{ . }}</p>

@@ -2,21 +2,27 @@
 # atual: true marca o item como HEAD (só um item deve ter isso).
 # tipo: experiencia ou formacao
 itens:
-  - titulo: Desenvolvedor back-end
+  - titulo: Desenvolvedor back-end e infraestrutura
     local: Projeto de extensão, PUC Minas
     periodo: ago/2026 – atual
     tipo: experiencia
     atual: true
-    descricao: Desenvolvi sozinho, numa equipe de 6, o sistema que substitui as planilhas de escalas de serviço de uma empresa parceira, com API REST em C#/.NET 8, PostgreSQL e Docker, dos requisitos com o usuário aos testes.
+    descricao: |
+      Responsável técnico, numa equipe de 6, por um sistema web e painéis de BI para uma empresa parceira que controlava as escalas à mão em planilhas. Toda a solução usa software livre, sem custo para a empresa.
+
+      Levantei os requisitos com o usuário, defini a arquitetura e desenvolvi a API que calcula a ordem de prioridade de cada escala, em containers num servidor Linux acessado por SSH. Modelei o Data Warehouse em esquema estrela, com carga mensal agendada e usuários de banco com permissão mínima.
+
+      Criei um kit de scripts que sobe todo o ambiente com clique duplo, para que colegas sem experiência com Docker o rodassem nas próprias máquinas. Na reta final, revisei e integrei por pull request os painéis e o portal feitos pela equipe.
+    tecnologias: ["C#", ".NET 8", "PostgreSQL", "Docker Compose", "Linux", "Apache Hop", "Metabase", "Git"]
 
   - titulo: Bacharelado em Sistemas de Informação
     local: PUC Minas
     periodo: 2025 – 2028
     tipo: formacao
-    descricao: Graduação a distância, hoje no 4º período, com projetos práticos em equipe a cada semestre.
+    descricao: Hoje no 4º período, com projetos práticos em equipe a cada semestre.
 
   - titulo: Auxiliar administrativo e de logística
     local: RIMA Industrial S/A
     periodo: nov/2024 – fev/2025
     tipo: experiencia
-    descricao: Rotinas no ERP TOTVS, com emissão e controle de MDF-e e CIOT e cadastro de motoristas e frotas.
+    descricao: Atendimento direto a motoristas no guichê e suporte técnico informal à equipe, com problemas de computadores, impressoras e conexão. Na migração obrigatória do vale-pedágio do cartão para a tag eletrônica, instalei o aplicativo no celular dos motoristas, criei as contas e cadastrei a tag de cada veículo. Rotinas no ERP TOTVS, com emissão de MDF-e e CIOT e cadastro de motoristas e frotas.

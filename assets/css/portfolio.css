@@ -286,8 +286,27 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .commit-descricao {
-  margin: 0;
   line-height: 1.7;
+}
+
+/* Cada parágrafo da descrição separado do próximo, como blocos curtos de leitura. */
+.commit-descricao p {
+  margin: 0 0 0.8em;
+}
+
+.commit-descricao p:last-child {
+  margin-bottom: 0;
+}
+
+/* Linha "Principais tecnologias:" no fim da descrição, em fonte mono e cor suave. */
+.commit-tecnologias {
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+}
+
+.commit-tecnologias span {
+  color: var(--texto);
 }
 
 /* ---------- Projetos ---------- */
