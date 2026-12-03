@@ -1,63 +1,75 @@
 ---
-title: "Rodizio: gestão de escalas de serviço"
-description: API REST que substitui planilhas na montagem de escalas de serviço, com lista de prioridade automática, impedimentos e trocas.
+title: "Gestão de escalas: sistema web, Data Warehouse e BI"
+description: Sistema web, Data Warehouse e painéis de BI para as escalas da guarda de uma empresa do setor de defesa, que usava planilhas. Fui o responsável técnico, numa equipe de 6.
 weight: 1
 destaque: true
 contexto: Projeto de extensão, PUC Minas, 2026
-stack: ["C#", ".NET 8", "ASP.NET Core", "EF Core", "PostgreSQL", "Docker", "Linux"]
-repo: https://github.com/luizz-costa/rodizio-escalas
-status: ""
-imagem: /img/projetos/rodizio-card.png
+stack: ["C#", ".NET 8", "ASP.NET Core", "PostgreSQL", "Docker Compose", "Apache Hop", "Metabase"]
+repo: ""
+status: "Código privado, mostrado em entrevista"
+imagem: /img/projetos/escalas-card.png
 ---
 
 ## O problema
 
-A escala de serviço de uma equipe de segurança patrimonial era montada em planilhas. Quem trabalha em cada dia dependia de quanto tempo cada pessoa estava sem serviço, de impedimentos, de dias permitidos e de trocas, e tudo isso era conferido à mão.
+A guarda de uma empresa parceira do setor de defesa montava as escalas de serviço à mão, em planilhas. Para saber quem trabalhava em cada dia, alguém conferia quanto tempo cada pessoa estava sem serviço, quem estava impedido e quem tinha trocado. E não havia como acompanhar faltas e efetivo ao longo dos meses.
+
+O projeto foi feito numa disciplina de extensão da PUC Minas, por uma equipe de 6 estudantes, e eu fui o responsável técnico. Uma regra valeu desde o início: só software livre, sem custo para a empresa.
+
+## A solução
+
+![Arquitetura da solução: sistema web, banco do sistema, ETL, Data Warehouse e portal com o Metabase](/img/projetos/escalas-arquitetura.png)
+
+A escala passa a ser montada no sistema web. Todo mês, uma carga leva os dados para um Data Warehouse, e os painéis leem só dele, nunca do banco do sistema.
 
 ## O que eu fiz
 
-Desenvolvi o sistema sozinho, numa equipe de 6, num projeto de extensão da PUC Minas com uma empresa parceira, dos requisitos aos testes.
+**Sistema**
 
-- **Requisitos**: entrevista com o usuário do processo e análise das planilhas da operação.
-- **API REST** em C# com .NET 8 e ASP.NET Core, documentada com Swagger.
-- **Banco PostgreSQL** modelado com Entity Framework Core (code-first), com migrations aplicadas ao iniciar, chaves estrangeiras e índices únicos.
-- **Interface web** com 5 telas em HTML, CSS e JavaScript puro, servidas pela própria API, com proteção contra XSS.
-- **Testes**: gerador de dados de demonstração que preenche a escala desde uma data inicial até o dia atual, e roteiro com 34 casos de teste. O defeito encontrado foi corrigido e retestado.
-- **Documentação**: 74 decisões técnicas registradas, com data e motivo.
+- Conduzi a entrevista de requisitos com o representante da empresa e validei com ele as regras e o modelo de dados.
+- Desenvolvi a API em C# com .NET 8 e PostgreSQL e as telas do sistema. A API calcula quem deve tirar o próximo serviço: quem está há mais tempo sem serviço vem primeiro, respeitando descanso, impedimentos e trocas.
+- Escrevi e executei um roteiro de 34 casos de teste.
 
-## Como funciona a lista de prioridade
+**Ambiente e segurança**
 
-Para cada escala e cada data, o sistema calcula quem deve cumprir o próximo serviço:
+- Coloquei o sistema em Docker Compose: a API, o banco e o Data Warehouse sobem com um comando. A imagem da API é multi-stage e roda sem privilégios de administrador, e as portas ficam abertas só para o próprio computador.
+- Criei usuários de banco com o mínimo de permissão: o ETL só lê o sistema e só grava no Data Warehouse, e o Metabase só lê o Data Warehouse. Nenhuma senha fica no repositório.
 
-1. **Duas filas separadas.** Dias úteis formam uma fila; fins de semana e feriados formam outra, e cada uma tem sua própria contagem. Assim, quem cumpriu um domingo não perde a vez nos dias úteis, e o contrário também. A regra de descanso continua valendo entre as duas: ninguém cumpre serviço em dias seguidos.
-2. **Quem está há mais tempo sem serviço vem primeiro**, contando só os dias da mesma fila.
-3. **Empate se resolve pela antiguidade**: o número menor vem antes.
-4. **Algumas pessoas ficam fora da lista naquela data**, cada uma com o motivo na tela:
-   - cumpriu serviço no dia anterior, ou já tem serviço no dia seguinte (descanso mínimo);
-   - está impedida, por atestado ou viagem a serviço, por exemplo;
-   - aquele dia da semana não é permitido para ela;
-   - já foi escalada nessa data.
-5. **Trocas e cancelamentos não apagam registros**: a troca guarda quem estava escalado antes, e o histórico continua valendo para as próximas contagens.
+**Dados**
 
-No exemplo abaixo, na Escala F: o Func. 047 está há 3 dias úteis sem serviço e fica em primeiro. Os Func. 041, 044 e 048 estão empatados com 2 dias e são ordenados pela antiguidade. O Func. 042 cumpriu serviço no dia anterior, o Func. 051 tem serviço no dia seguinte e o Func. 043 está em viagem a serviço; os três ficam fora da lista.
+- Revisei o modelo dimensional (esquema estrela, 2 fatos e 5 dimensões) a partir de um esboço inicial de uma colega.
+- Escolhi o Apache Hop para o ETL e construí os pipelines das tabelas fato e o workflow da carga mensal. A carga pode ser repetida sem duplicar dados, e conferi os totais contra o banco do sistema.
+- Agendei a carga para todo dia 1, às 03:00, com uma tabela que registra o resultado de cada execução.
 
-![Tela Montar escala, com a lista de prioridade e os escalados do dia](/img/projetos/rodizio-montar-escala.png)
+**Carga mensal no Apache Hop:** se algum passo falha, ela registra o erro e para.
 
-A escala do dia resume quem está de serviço e quem está impedido em cada escala.
+![Workflow da carga mensal no Apache Hop: registra o início, apaga o mês, carrega as dimensões e as fatos e registra o resultado; qualquer erro vai para o registro de erro](/img/projetos/escalas-carga-mensal.png)
 
-![Tela Escala do dia, com o resumo de cada escala](/img/projetos/rodizio-escala-do-dia.png)
+**Tabela de controle:** dez cargas manuais e a primeira agendada, todas com sucesso.
 
-## Destaques técnicos
+![Tabela de controle das cargas: dez cargas manuais e a primeira carga agendada, todas com sucesso](/img/projetos/escalas-controle-carga.png)
 
-- Tudo sobe com um comando, com Docker Compose: API, banco do sistema e Data Warehouse, criado automaticamente na primeira subida.
-- Dockerfile multi-stage, com a API rodando com usuário sem privilégios.
-- Healthcheck no banco: a API só sobe quando ele está pronto, e as migrations são aplicadas ao iniciar.
-- Portas presas em `127.0.0.1` e configuráveis pelo `.env`; credenciais fora do repositório.
-- O sistema inteiro usa menos de 100 MB de memória rodando no meu servidor Linux.
-- Modelo dimensional de Data Warehouse em esquema estrela, com 2 tabelas fato e 5 dimensões, grão mensal, para indicadores de absenteísmo e efetivo, e metadados documentados no próprio banco com `COMMENT ON`.
+**Painéis**
 
-## Código
+- Ajustei o portal de indicadores (filtro por período, visão por mês, trimestre, semestre e ano, alertas e ranking) e montei três gráficos do painel do Metabase, que fica dentro do portal.
 
-A versão pública usa uma organização fictícia e só dados fictícios: [github.com/luizz-costa/rodizio-escalas](https://github.com/luizz-costa/rodizio-escalas).
+![Portal de indicadores, com a data da última carga agendada. Dados fictícios](/img/projetos/escalas-portal-resumo.png)
 
-O sistema original continua em validação com o usuário na empresa parceira.
+## O kit de instalação
+
+Parte da equipe nunca tinha usado Docker nem terminal. Para todos rodarem o projeto no próprio computador, criei um kit de arquivos `.bat` que funcionam com clique duplo:
+
+- `1-iniciar` gera senhas aleatórias para o banco, só naquele computador, sobe os containers e cria os dados de demonstração;
+- `2-abrir-hop` baixa o Java e o Apache Hop e configura as conexões lendo as senhas do arquivo `.env`;
+- `4-carregar-dw` carrega todos os meses no Data Warehouse;
+- `5-agendar-carga` cria a tarefa mensal no Agendador de Tarefas do Windows. Para servidor Linux, deixei um exemplo com `cron`.
+
+O guia do kit tem, em cada passo, uma linha "Deu certo se...", para quem não sabe o que esperar da tela.
+
+## Trabalho em equipe
+
+Revisei e integrei por pull request o que os colegas fizeram: os pipelines das dimensões, o Metabase no Docker Compose e a primeira versão do portal, com login de demonstração. Também registrei mais de 80 decisões técnicas no repositório, com data e motivo, para o grupo saber por que cada escolha foi feita.
+
+## Situação
+
+O sistema e os painéis estão prontos e em validação com a empresa. O repositório é privado, na organização da PUC Minas, e posso mostrá-lo numa entrevista. Os dados de todas as telas são fictícios.
