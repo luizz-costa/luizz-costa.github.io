@@ -75,7 +75,7 @@ params:
   portfolio:
     subtitulo: Back-end e infraestrutura
     perfil: "Estudante de Sistemas de Informação na PUC\u00A0Minas, focado em back-end e infraestrutura."
-    status: Disponível para estágio em BH
+    status: Disponível para estágio
     links:
       - nome: GitHub
         url: https://github.com/luizz-costa

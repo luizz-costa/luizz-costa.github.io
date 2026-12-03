@@ -723,3 +723,26 @@ h1, h2, h3, h4, h5, h6 {
     font-size: 0.85rem;
   }
 }
+
+/* Barra de rolagem nas cores do site */
+/* Firefox: não tem ::-webkit-scrollbar, usa as propriedades padrão */
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-color: var(--linha) var(--fundo-escuro);
+    scrollbar-width: thin;
+  }
+}
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--fundo-escuro);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--linha);
+  border-radius: 5px;
+  border: 2px solid var(--fundo-escuro);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ambar);
+}

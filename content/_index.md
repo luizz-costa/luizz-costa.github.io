@@ -2,6 +2,6 @@
 title: Início
 ---
 
-Desenvolvo APIs em C# e .NET e gosto de cuidar do ambiente onde elas rodam. No projeto de extensão da PUC Minas, levei um sistema de escalas da entrevista com o usuário até o servidor Linux: a API, o banco PostgreSQL e o Data Warehouse sobem juntos com Docker Compose, e um roteiro de 34 testes encontrou um defeito que corrigi antes da entrega.
+Estou no 4º período de Sistemas de Informação na PUC Minas. Comecei ainda criança com servidores de Minecraft, editando plugins e escrevendo scripts. Hoje mantenho em casa um servidor Linux que uso como laboratório, documentado no GitHub, e estudo AWS para a certificação Cloud Practitioner.
 
-Em casa, mantenho um servidor Debian que acesso por SSH e uso como laboratório. Meu objetivo é trabalhar com back-end e infraestrutura: construir sistemas e também publicar, monitorar e proteger o que roda neles.
+No projeto de extensão da faculdade, fui o responsável técnico de uma equipe de 6 e criei scripts que sobem o ambiente com dois cliques, para os colegas que nunca tinham usado Docker. Escrevo no [blog](/blog/) sobre o que construo e aprendo.

@@ -1,5 +1,5 @@
 ---
-title: Portfólio dinâmico com painel CMS
+title: Portfólio com painel CMS
 description: Meu portfólio anterior, em PHP e MySQL, com painel administrativo para gerenciar todo o conteúdo do site sem editar código.
 weight: 2
 contexto: Projeto pessoal, 2025

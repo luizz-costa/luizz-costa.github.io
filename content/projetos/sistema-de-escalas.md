@@ -1,10 +1,10 @@
 ---
-title: "Gestão de escalas: sistema web, Data Warehouse e BI"
+title: Gestão de Escalas
 description: Sistema web, Data Warehouse e painéis de BI para as escalas da guarda de uma empresa do setor de defesa, que usava planilhas. Fui o responsável técnico, numa equipe de 6.
 weight: 1
 destaque: true
 contexto: Projeto de extensão, PUC Minas, 2026
-stack: ["C#", ".NET 8", "ASP.NET Core", "PostgreSQL", "Docker Compose", "Apache Hop", "Metabase"]
+stack: ["C#", ".NET 8", "ASP.NET Core", "PostgreSQL", "Docker Compose", "Apache Hop", "Metabase", "Git"]
 repo: ""
 status: "Código privado, mostrado em entrevista"
 imagem: /img/projetos/escalas-card.png
@@ -68,7 +68,7 @@ O guia do kit tem, em cada passo, uma linha "Deu certo se...", para quem não sa
 
 ## Trabalho em equipe
 
-Revisei e integrei por pull request o que os colegas fizeram: os pipelines das dimensões, o Metabase no Docker Compose e a primeira versão do portal, com login de demonstração. Também registrei mais de 80 decisões técnicas no repositório, com data e motivo, para o grupo saber por que cada escolha foi feita.
+Criei o repositório no GitHub e organizei o trabalho com uma branch para cada colega. Revisei e integrei por pull request o que eles fizeram: os pipelines das dimensões, o Metabase no Docker Compose e a primeira versão do portal, com login de demonstração. Também registrei mais de 80 decisões técnicas no repositório, com data e motivo, para o grupo saber por que cada escolha foi feita.
 
 ## Situação
 
