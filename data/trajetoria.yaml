@@ -8,11 +8,11 @@ itens:
     tipo: experiencia
     atual: true
     descricao: |
-      Responsável técnico, numa equipe de 6, por um sistema web, um Data Warehouse e painéis de BI para as escalas da guarda de uma empresa parceira do setor de defesa, que controlava tudo à mão em planilhas. Toda a solução usa software livre, sem custo para a empresa.
+      Responsável técnico, numa equipe de 6, por um sistema web, um Data Warehouse e painéis de BI para as escalas da guarda de uma empresa parceira do setor de defesa, que controlava tudo à mão em planilhas. A disciplina pedia BI, mas na entrevista o maior problema apontado foi montar a escala nas planilhas, e por isso propus também o sistema. Toda a solução usa software livre, sem custo para a empresa.
 
       Conduzi a entrevista de requisitos com o representante da empresa, defini a arquitetura e desenvolvi a API que calcula a ordem de prioridade de cada escala, em containers com Docker Compose. Modelei o Data Warehouse em esquema estrela e construí no Apache Hop a carga mensal agendada, com usuários de banco com permissão mínima.
 
-      Criei um kit de scripts que sobe todo o ambiente com dois cliques, para que colegas sem experiência com Docker o rodassem nas próprias máquinas. Na reta final, ajustei o portal de indicadores, montei o painel do Metabase e revisei e integrei por pull request as contribuições da equipe.
+      Criei um kit de scripts que sobe todo o ambiente com dois cliques, para que colegas sem experiência com Docker o rodassem nas próprias máquinas. Na reta final, ajustei o portal de indicadores, montei o painel do Metabase e revisei e integrei por pull request as contribuições da equipe.  A empresa validou a versão final por escrito e em vídeo em dezembro de 2026.
     tecnologias: ["C#", ".NET 8", "PostgreSQL", "Docker Compose", "Linux", "Apache Hop", "Metabase", "Git", "GitHub"]
 
   - titulo: Bacharelado em Sistemas de Informação

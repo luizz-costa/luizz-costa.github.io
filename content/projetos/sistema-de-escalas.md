@@ -14,7 +14,9 @@ imagem: /img/projetos/escalas-card.png
 
 A guarda de uma empresa parceira do setor de defesa montava as escalas de serviço à mão, em planilhas. Para saber quem trabalhava em cada dia, alguém conferia quanto tempo cada pessoa estava sem serviço, quem estava impedido e quem tinha trocado. E não havia como acompanhar faltas e efetivo ao longo dos meses.
 
-O projeto foi feito numa disciplina de extensão da PUC Minas, por uma equipe de 6 estudantes, e eu fui o responsável técnico. Uma regra valeu desde o início: só software livre, sem custo para a empresa.
+O projeto foi feito numa disciplina de extensão da PUC Minas, por uma equipe de 6 estudantes, e eu fui o responsável técnico. A disciplina pedia uma solução de BI. Na entrevista, porém, o responsável pela escala contou que o maior problema era montar e corrigir a escala nas planilhas, principalmente nas mudanças de última hora, como atestados e missões. Um painel não resolvia isso, então propus construir também o sistema que monta a escala e usar os dados dele no Data Warehouse e nos painéis.
+
+Isso também resolvia a qualidade dos dados. Na planilha, um impedimento era só uma célula pintada de amarelo, sem o motivo, e sem o motivo não dá para calcular as faltas. No sistema, cada impedimento e cada troca são registrados com o motivo, e os painéis leem dados que já entram padronizados. Uma regra valeu desde o início: só software livre, sem custo para a empresa.
 
 ## A solução
 
@@ -27,7 +29,7 @@ A escala passa a ser montada no sistema web. Todo mês, uma carga leva os dados 
 **Sistema**
 
 - Conduzi a entrevista de requisitos com o representante da empresa e validei com ele as regras e o modelo de dados.
-- Desenvolvi a API em C# com .NET 8 e PostgreSQL e as telas do sistema. A API calcula quem deve tirar o próximo serviço: quem está há mais tempo sem serviço vem primeiro, respeitando descanso, impedimentos e trocas.
+- Desenvolvi a API em C# com .NET 8 e PostgreSQL e as telas do sistema. A API aplica as regras da escala: sugere primeiro quem está há mais tempo sem serviço e bloqueia quem dobraria o serviço, está impedido ou não pode servir naquele dia. Cada troca fica registrada com quem estava escalado e o motivo, e é desse histórico que saem as faltas nos painéis.
 - Escrevi e executei um roteiro de 34 casos de teste.
 
 **Ambiente e segurança**
@@ -72,4 +74,4 @@ Criei o repositório no GitHub e organizei o trabalho com uma branch para cada c
 
 ## Situação
 
-O sistema e os painéis estão prontos e em validação com a empresa. O repositório é privado, na organização da PUC Minas, e posso mostrá-lo numa entrevista. Os dados de todas as telas são fictícios.
+Em dezembro de 2026, a empresa validou a versão final do sistema e dos painéis, por escrito e com um depoimento em vídeo. Segundo o representante, a solução substituiu um controle manual, descentralizado e sujeito a erros por uma solução centralizada e de rápida execução, e o projeto foi "extremamente satisfatório". A implantação no servidor da empresa está prevista. O repositório é privado, na organização da PUC Minas, e posso mostrá-lo numa entrevista. Os dados de todas as telas são fictícios.
