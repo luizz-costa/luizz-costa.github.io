@@ -413,24 +413,30 @@ h1, h2, h3, h4, h5, h6 {
 
 /* ---------- Tecnologias ---------- */
 
+/* Cada grupo é uma linha: o título centralizado e as tecnologias em etiquetas centralizadas.
+   As etiquetas seguem o tema: blocos quadrados com o fundo dos cartões e fonte monoespaçada.
+   Como cada linha se centraliza sozinha, a seção fica no centro com qualquer quantidade de itens
+   e com textos de qualquer tamanho. */
 .tecnologias {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 32px 48px;
-  max-width: 36em;
+  gap: 28px;
+  max-width: 44em;
   margin: 0 auto;
+  text-align: center;
 }
 
 .tec-grupo-nome {
   font-size: 0.95rem;
   color: var(--texto-suave);
-  margin: 0 0 14px;
+  margin: 0 0 12px;
 }
 
 .tec-itens {
   list-style: none;
-  display: grid;
-  gap: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
   margin: 0;
   padding: 0;
 }
@@ -438,20 +444,34 @@ h1, h2, h3, h4, h5, h6 {
 .tec-itens li {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
+  padding: 7px 12px;
+  background: var(--cartao);
+  border: 1px solid transparent;
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  white-space: nowrap;
+  transition: border-color 0.15s;
 }
+
+.tec-itens li:hover { border-color: var(--ambar); }
 
 /* o ícone SVG vira uma máscara: assume a cor do texto e combina com o tema */
 .tec-icone {
   flex: none;
-  width: 22px;
-  height: 22px;
+  width: 16px;
+  height: 16px;
   background-color: var(--texto);
   -webkit-mask: var(--icone) center / contain no-repeat;
   mask: var(--icone) center / contain no-repeat;
 }
 
-.tec-estudando li { color: var(--texto-suave); }
+/* Estudando: sem fundo e com borda tracejada, para diferenciar do que já uso */
+.tec-estudando .tec-itens li {
+  background: transparent;
+  border: 1px dashed var(--linha);
+  color: var(--texto-suave);
+}
 .tec-estudando .tec-icone { background-color: var(--texto-suave); }
 
 /* ---------- Cursos e certificações ---------- */
@@ -535,8 +555,6 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 @media (max-width: 520px) {
-  .tecnologias { grid-template-columns: minmax(0, 1fr); }
-
   .certificado { grid-template-columns: minmax(0, 1fr) auto; }
   .certificado-nome { grid-column: 1 / -1; }
 }

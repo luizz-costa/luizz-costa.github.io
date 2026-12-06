@@ -1,5 +1,20 @@
 # icone: nome de um arquivo em static/icones/ (sem o .svg). Pode ficar vazio.
+# Categorias como no currículo, com a infraestrutura primeiro.
 grupos:
+  - nome: Container
+    itens:
+      - { nome: "Docker", icone: docker }
+
+  - nome: CI/CD
+    itens:
+      - { nome: "Git", icone: git }
+      - { nome: "GitHub Actions", icone: githubactions }
+
+  - nome: Script
+    itens:
+      - { nome: "Shell Script", icone: bash }
+      - { nome: "Python", icone: python }
+
   - nome: Back-end
     itens:
       - { nome: "C#", icone: csharp }
@@ -11,18 +26,13 @@ grupos:
       - { nome: "PostgreSQL", icone: postgresql }
       - { nome: "MySQL", icone: mysql }
 
-  - nome: Infraestrutura
+  - nome: SO
     itens:
       - { nome: "Linux", icone: linux }
-      - { nome: "Docker", icone: docker }
-      - { nome: "Git", icone: git }
-      - { nome: "GitHub Actions", icone: githubactions }
-      - { nome: "Shell Script", icone: bash }
+      - { nome: "Windows", icone: windows }
 
   - nome: Estudando
     estudando: true
     itens:
       - { nome: "AWS", icone: amazonwebservices }
       - { nome: "Terraform", icone: terraform }
-      - { nome: "Python", icone: python }
-      - { nome: "Laravel", icone: laravel }
