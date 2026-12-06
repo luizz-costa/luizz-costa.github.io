@@ -68,7 +68,7 @@ h1, h2, h3, h4, h5, h6 {
 
 /* ---------- Apresentação ---------- */
 
-/* Ordem do bloco: foto, selo de status, nome, frase e links */
+/* Ordem do bloco: foto, nome, frase e links */
 .apresentacao {
   display: flex;
   flex-direction: column;
@@ -112,33 +112,6 @@ h1, h2, h3, h4, h5, h6 {
   font-size: 1.125rem;
   line-height: 1.6;
   text-wrap: balance;
-}
-
-/* Selo de status: fonte de terminal, contorno verde, sempre numa linha só */
-.status {
-  order: -1;
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  margin: 0 0 18px;
-  padding: 6px 14px;
-  border: 1px solid rgba(51, 209, 122, 0.35);
-  border-radius: 999px;
-  background: rgba(51, 209, 122, 0.08);
-  color: var(--texto);
-  font-family: var(--mono);
-  font-size: 0.85rem;
-  line-height: 1.4;
-  white-space: nowrap;
-}
-
-.status-luz {
-  flex: none;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--verde);
-  box-shadow: 0 0 0 3px rgba(51, 209, 122, 0.22);
 }
 
 .links {
@@ -192,6 +165,38 @@ h1, h2, h3, h4, h5, h6 {
 
 @media (prefers-reduced-motion: reduce) {
   .links .link-icone { transition: none; }
+}
+
+/* Botão do currículo: mesma altura e borda dos ícones, em formato de pílula; o âmbar fica só no texto */
+.links .acao-curriculo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  box-sizing: border-box;
+  padding: 0 18px;
+  border: 1px solid var(--linha);
+  border-radius: 999px;
+  color: var(--ambar);
+  font-size: 0.95rem;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+.links .acao-curriculo:hover {
+  color: var(--ambar);
+  border-color: var(--ambar);
+  background-color: rgba(255, 179, 0, 0.08);
+  text-decoration: none;
+}
+
+.links .acao-curriculo svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .links .acao-curriculo { transition: none; }
 }
 
 /* ---------- Sobre ---------- */
@@ -413,30 +418,24 @@ h1, h2, h3, h4, h5, h6 {
 
 /* ---------- Tecnologias ---------- */
 
-/* Cada grupo é uma linha: o título centralizado e as tecnologias em etiquetas centralizadas.
-   As etiquetas seguem o tema: blocos quadrados com o fundo dos cartões e fonte monoespaçada.
-   Como cada linha se centraliza sozinha, a seção fica no centro com qualquer quantidade de itens
-   e com textos de qualquer tamanho. */
 .tecnologias {
   display: grid;
-  gap: 28px;
-  max-width: 44em;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px 48px;
+  max-width: 36em;
   margin: 0 auto;
-  text-align: center;
 }
 
 .tec-grupo-nome {
   font-size: 0.95rem;
   color: var(--texto-suave);
-  margin: 0 0 12px;
+  margin: 0 0 14px;
 }
 
 .tec-itens {
   list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
+  display: grid;
+  gap: 12px;
   margin: 0;
   padding: 0;
 }
@@ -444,34 +443,20 @@ h1, h2, h3, h4, h5, h6 {
 .tec-itens li {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 7px 12px;
-  background: var(--cartao);
-  border: 1px solid transparent;
-  font-family: var(--mono);
-  font-size: 0.85rem;
-  white-space: nowrap;
-  transition: border-color 0.15s;
+  gap: 12px;
 }
-
-.tec-itens li:hover { border-color: var(--ambar); }
 
 /* o ícone SVG vira uma máscara: assume a cor do texto e combina com o tema */
 .tec-icone {
   flex: none;
-  width: 16px;
-  height: 16px;
+  width: 22px;
+  height: 22px;
   background-color: var(--texto);
   -webkit-mask: var(--icone) center / contain no-repeat;
   mask: var(--icone) center / contain no-repeat;
 }
 
-/* Estudando: sem fundo e com borda tracejada, para diferenciar do que já uso */
-.tec-estudando .tec-itens li {
-  background: transparent;
-  border: 1px dashed var(--linha);
-  color: var(--texto-suave);
-}
+.tec-estudando li { color: var(--texto-suave); }
 .tec-estudando .tec-icone { background-color: var(--texto-suave); }
 
 /* ---------- Cursos e certificações ---------- */
@@ -555,6 +540,8 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 @media (max-width: 520px) {
+  .tecnologias { grid-template-columns: minmax(0, 1fr); }
+  
   .certificado { grid-template-columns: minmax(0, 1fr) auto; }
   .certificado-nome { grid-column: 1 / -1; }
 }

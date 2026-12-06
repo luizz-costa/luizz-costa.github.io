@@ -1,9 +1,15 @@
 # icone: nome de um arquivo em static/icones/ (sem o .svg). Pode ficar vazio.
-# Categorias como no currículo, com a infraestrutura primeiro.
+# Mesmas categorias e ordem da seção Competências do currículo.
 grupos:
+  - nome: SO
+    itens:
+      - { nome: "Linux", icone: linux }
+      - { nome: "Windows", icone: windows }
+
   - nome: Container
     itens:
       - { nome: "Docker", icone: docker }
+      - { nome: "Docker Compose", icone: docker }
 
   - nome: CI/CD
     itens:
@@ -23,13 +29,15 @@ grupos:
 
   - nome: Banco de dados
     itens:
+      - { nome: "SQL", icone: sql }
       - { nome: "PostgreSQL", icone: postgresql }
       - { nome: "MySQL", icone: mysql }
 
-  - nome: SO
+  - nome: Front-end
     itens:
-      - { nome: "Linux", icone: linux }
-      - { nome: "Windows", icone: windows }
+      - { nome: "HTML", icone: html5 }
+      - { nome: "CSS", icone: css }
+      - { nome: "JavaScript", icone: javascript }
 
   - nome: Estudando
     estudando: true

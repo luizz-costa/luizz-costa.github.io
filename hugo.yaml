@@ -75,7 +75,7 @@ params:
   portfolio:
     subtitulo: Back-end e infraestrutura
     perfil: "Estudante de Sistemas de Informação na PUC\u00A0Minas, focado em back-end e infraestrutura."
-    status: Disponível para estágio
+    curriculo: /curriculo.pdf
     links:
       - nome: GitHub
         url: https://github.com/luizz-costa
@@ -83,9 +83,6 @@ params:
       - nome: LinkedIn
         url: https://www.linkedin.com/in/luizz-costa/
         icone: linkedin
-      - nome: Currículo
-        url: /curriculo.pdf
-        icone: curriculo
       - nome: E-mail
         url: mailto:luizcostavzp@gmail.com
         icone: email
