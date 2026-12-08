@@ -446,18 +446,19 @@ h1, h2, h3, h4, h5, h6 {
   gap: 12px;
 }
 
-/* o ícone SVG vira uma máscara: assume a cor do texto e combina com o tema */
+/* o ícone SVG vira uma máscara: a cor vem do background-color.
+   Cinza de propósito: o nome da tecnologia é o que se lê primeiro */
 .tec-icone {
   flex: none;
   width: 22px;
   height: 22px;
-  background-color: var(--texto);
+  background-color: #7a7a82;
   -webkit-mask: var(--icone) center / contain no-repeat;
   mask: var(--icone) center / contain no-repeat;
 }
 
 .tec-estudando li { color: var(--texto-suave); }
-.tec-estudando .tec-icone { background-color: var(--texto-suave); }
+.tec-estudando .tec-icone { background-color: #55565b; } /* mais escuro que os ícones em uso */
 
 /* ---------- Cursos e certificações ---------- */
 
