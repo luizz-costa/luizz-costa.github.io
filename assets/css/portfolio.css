@@ -420,8 +420,8 @@ h1, h2, h3, h4, h5, h6 {
 
 .tecnologias {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 32px 48px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
   max-width: 36em;
   margin: 0 auto;
 }
@@ -539,8 +539,13 @@ h1, h2, h3, h4, h5, h6 {
   .projeto { padding: 20px; }
 }
 
+/* Tecnologias: 3 colunas só com a seção na largura cheia (576px + margens); abaixo disso, 2 */
+@media (max-width: 615px) {
+  .tecnologias { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 @media (max-width: 520px) {
-  .tecnologias { grid-template-columns: minmax(0, 1fr); }
+  .tecnologias { column-gap: 16px; }
   
   .certificado { grid-template-columns: minmax(0, 1fr) auto; }
   .certificado-nome { grid-column: 1 / -1; }
